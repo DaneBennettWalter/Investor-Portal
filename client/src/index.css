@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --font-display: 'Libre Baskerville', serif;
+  --font-heading: 'Source Sans 3', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+:root {
+  /* 
+    Primary: #C47F5C (San Marcos Clay) -> 19 46% 56%
+    Secondary: #5C4A3A (Warm Oak Brown) -> 28 23% 29%
+    Blue: #7BA5A8 (Spring Water Blue) -> 183 23% 57%
+    Cream: #E8D5C4 (Dawn Sky) -> 32 40% 84%
+    Background: #F5F1ED (Cream) -> 30 25% 95%
+    Accent: #D97941 (Sunset Orange) -> 22 66% 55%
+  */
+
+  --background: 30 25% 94%; /* Warm light cream */
+  --foreground: 28 23% 20%; /* Deep brown-black */
+
+  --card: 32 40% 90%; /* Slightly darker cream for cards */
+  --card-foreground: 28 23% 20%;
+
+  --popover: 32 40% 90%;
+  --popover-foreground: 28 23% 20%;
+
+  --primary: 19 46% 56%; /* Terracotta */
+  --primary-foreground: 30 25% 95%;
+
+  --secondary: 183 23% 57%; /* Sage Blue */
+  --secondary-foreground: 28 23% 20%;
+
+  --muted: 32 20% 80%; /* Muted stone */
+  --muted-foreground: 28 23% 40%;
+
+  --accent: 22 66% 55%; /* Sunset Orange */
+  --accent-foreground: 30 25% 95%;
+
+  --destructive: 0 60% 50%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 28 23% 30%; /* Darker border for defined lines */
+  --input: 28 23% 30%;
+  --ring: 19 46% 56%;
+
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-body antialiased bg-background text-foreground;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-foreground;
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Clean, professional utility treatments */
+.pro-card {
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.06), 0 10px 24px hsl(var(--foreground) / 0.08);
+}
+
+.pro-divider {
+  height: 1px;
+  background: hsl(var(--border) / 0.18);
+}
+
+.pro-pill {
+  border: 1px solid hsl(var(--border) / 0.18);
+  background: hsl(var(--card) / 0.75);
+}
+
+.pro-link {
+  text-decoration: none;
+}
